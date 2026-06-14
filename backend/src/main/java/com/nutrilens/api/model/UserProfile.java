@@ -1,0 +1,3 @@
+package com.nutrilens.api.model;
+import jakarta.persistence.*;import lombok.Data;import java.time.*;
+@Entity @Data public class UserProfile{ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id; @OneToOne(optional=false) AppUser user; String name; Integer age; String gender; Double heightCm; Double weightKg; @Enumerated(EnumType.STRING) Enums.Goal goal=Enums.Goal.EAT_HEALTHIER; @Enumerated(EnumType.STRING) Enums.ActivityLevel activityLevel=Enums.ActivityLevel.MODERATE; Integer dailyCalorieTarget=2200; Integer proteinTarget=120; boolean budgetMode; boolean bodybuildingMode; boolean studentMode; String country; }

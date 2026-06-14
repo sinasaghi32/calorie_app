@@ -1,0 +1,3 @@
+package com.nutrilens.api.model;
+import jakarta.persistence.*;import lombok.Data;import java.time.*;
+@Entity @Data public class FoodLog{ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id; @ManyToOne(optional=false) AppUser user; @ManyToOne FoodItem foodItem; String foodName; @Enumerated(EnumType.STRING) Enums.MealType mealType; Instant eatenAt; double portionGrams,calories,proteinG,carbsG,fatG,sugarG,fiberG,sodiumMg,potassiumMg,calciumMg,magnesiumMg,ironMg,zincMg,vitaminA,vitaminB1,vitaminB2,vitaminB3,vitaminB6,vitaminB12,vitaminC,vitaminD,vitaminE,vitaminK,folate; @Enumerated(EnumType.STRING) Enums.ConfidenceLevel confidenceLevel; Double calorieMin,calorieMax; String imageUrl; boolean hiddenOilWarning; Instant createdAt=Instant.now(); }

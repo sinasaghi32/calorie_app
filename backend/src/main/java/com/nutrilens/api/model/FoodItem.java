@@ -1,0 +1,3 @@
+package com.nutrilens.api.model;
+import jakarta.persistence.*;import lombok.Data;import java.time.*;
+@Entity @Data public class FoodItem{ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id; String name; String brand; String source; String sourceFoodId; double caloriesPer100g,proteinPer100g,carbsPer100g,fatPer100g,sugarPer100g,fiberPer100g,sodiumPer100g,potassiumPer100g,calciumPer100g,magnesiumPer100g,ironPer100g,zincPer100g,vitaminAPer100g,vitaminB1Per100g,vitaminB2Per100g,vitaminB3Per100g,vitaminB6Per100g,vitaminB12Per100g,vitaminCPer100g,vitaminDPer100g,vitaminEPer100g,vitaminKPer100g,folatePer100g; }
