@@ -1,0 +1,3 @@
+package com.nutrilens.api.security;
+import io.jsonwebtoken.Jwts;import io.jsonwebtoken.security.Keys;import org.springframework.beans.factory.annotation.Value;import org.springframework.stereotype.Component;import java.nio.charset.StandardCharsets;import java.util.Date;
+@Component public class JwtService{ @Value("${nutrilens.jwt-secret}") String secret; public String token(String email){return Jwts.builder().subject(email).issuedAt(new Date()).expiration(new Date(System.currentTimeMillis()+604800000)).signWith(Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8))).compact();} public String subject(String t){return Jwts.parser().verifyWith(Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8))).build().parseSignedClaims(t).getPayload().getSubject();}}
